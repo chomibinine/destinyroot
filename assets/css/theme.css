@@ -46,6 +46,8 @@
 }
 
 /* ---------- 2. 베이스 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -224,7 +226,8 @@ img { max-width: 100%; }
   left: -12px;
   min-width: 306px;
   padding: 10px;
-  background: linear-gradient(180deg, rgba(12, 15, 23, 0.99), rgba(7, 9, 15, 0.99));
+  background-color: #0a0d14;
+  background-image: linear-gradient(180deg, #0c0f17, #07090f);
   border: 1px solid var(--dr-line-strong);
   border-radius: 16px;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.62);
@@ -237,6 +240,7 @@ img { max-width: 100%; }
 .dr-sub-wide { min-width: 560px; }
 .dr-gnb-item.is-open > .dr-sub,
 .dr-gnb-item:hover > .dr-sub { opacity: 1; visibility: visible; transform: translateY(0); }
+.dr-header.is-hover-off .dr-gnb-item:hover > .dr-sub { opacity: 0; visibility: hidden; transform: translateY(-6px); }
 .dr-sub-grid { display: grid; grid-template-columns: 1fr; gap: 2px; }
 .dr-sub-wide .dr-sub-grid { grid-template-columns: 1fr 1fr; }
 
@@ -566,8 +570,8 @@ body.dr-nav-lock { overflow: hidden; }
 .dr-hero h1 {
   font-family: var(--dr-serif);
   font-size: clamp(2.3rem, 6.2vw, 3.9rem);
-  line-height: 1.26;
-  font-weight: 700;
+  line-height: 1.28;
+  font-weight: 600;
   letter-spacing: -0.035em;
   margin: 22px 0 0;
   color: #fbfbfc;
@@ -1390,9 +1394,11 @@ body.dr-nav-lock { overflow: hidden; }
   .dr-hero h1 { font-size: clamp(2rem, 8.4vw, 2.6rem); }
   .dr-hero-sub { font-size: 0.94rem; }
   .dr-hero-actions .dr-btn { width: 100%; }
-  .dr-hero-stats { margin-top: 38px; gap: 10px 0; }
-  .dr-hero-stat { flex: 1 1 50%; }
-  .dr-hero-stat + .dr-hero-stat::before { display: none; }
+  .dr-hero-stats { margin-top: 34px; padding-top: 20px; }
+  .dr-hero-stat { flex: 1 1 0; padding: 2px 8px; min-width: 0; }
+  .dr-hero-stat b { font-size: 1.15rem; }
+  .dr-hero-stat span { font-size: 0.68rem; letter-spacing: 0.02em; }
+  .dr-hero-stat + .dr-hero-stat::before { top: 2px; bottom: 2px; }
   .dr-tools, .dr-tools-2 { grid-template-columns: 1fr; }
   .dr-tools > * { display: block; }
   .dr-tool-card.is-feature { grid-column: auto; padding: 26px 22px; }

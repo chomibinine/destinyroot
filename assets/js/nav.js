@@ -127,6 +127,14 @@
     if (e.key !== 'Escape') return;
     if (drawer && drawer.classList.contains('is-open')) { setDrawer(false); return; }
     closeAll(null);
+    if (header) {
+      header.classList.add('is-hover-off');
+      var clear = function () {
+        header.classList.remove('is-hover-off');
+        doc.removeEventListener('pointermove', clear);
+      };
+      setTimeout(function () { doc.addEventListener('pointermove', clear); }, 0);
+    }
   });
 
   /* ---------- 현재 페이지 표시 ---------- */
