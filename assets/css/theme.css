@@ -50,6 +50,7 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--dr-header-h) + 18px);
+  overflow-x: clip;
 }
 
 body {
@@ -325,7 +326,10 @@ img { max-width: 100%; }
   display: flex;
   justify-content: flex-end;
   pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
 }
+.dr-drawer.is-open { visibility: visible; }
 .dr-drawer::before {
   content: '';
   position: absolute;
