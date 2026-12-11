@@ -1344,11 +1344,11 @@ const SaaSFrontend = (() => {
         // 실시간 날씨 테마(Glow) 적용
         if (weatherObj && weatherObj.condition) {
             const bgGlowMap = {
-                '맑음': 'radial-gradient(130% 52% at 50% -12%, rgba(251,146,60,0.16), rgba(10,14,20,0) 62%)',
-                '비': 'radial-gradient(130% 52% at 50% -12%, rgba(96,165,250,0.16), rgba(10,14,20,0) 62%)',
-                '눈': 'radial-gradient(130% 52% at 50% -12%, rgba(203,213,225,0.14), rgba(10,14,20,0) 62%)',
-                '흐림': 'radial-gradient(130% 52% at 50% -12%, rgba(251,191,36,0.13), rgba(10,14,20,0) 62%)',
-                '바람': 'radial-gradient(130% 52% at 50% -12%, rgba(74,222,128,0.14), rgba(10,14,20,0) 62%)'
+                '맑음': 'radial-gradient(760px 420px at 50% 0%, rgba(251,146,60,0.16), rgba(8,11,18,0) 72%)',
+                '비': 'radial-gradient(760px 420px at 50% 0%, rgba(96,165,250,0.16), rgba(8,11,18,0) 72%)',
+                '눈': 'radial-gradient(760px 420px at 50% 0%, rgba(203,213,225,0.14), rgba(8,11,18,0) 72%)',
+                '흐림': 'radial-gradient(760px 420px at 50% 0%, rgba(251,191,36,0.13), rgba(8,11,18,0) 72%)',
+                '바람': 'radial-gradient(760px 420px at 50% 0%, rgba(74,222,128,0.14), rgba(8,11,18,0) 72%)'
             };
             const targetBg = bgGlowMap[weatherObj.condition];
             const rwEl = document.querySelector('.report-wrapper');
