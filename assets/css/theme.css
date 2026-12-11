@@ -657,6 +657,7 @@ body.dr-nav-lock { overflow: hidden; }
   margin: 6px 0 0;
 }
 .dr-section-head p { margin: 8px 0 0; font-size: 0.86rem; color: var(--dr-muted); font-weight: 300; }
+.dr-section-head:not(:has(.dr-section-more)) { flex-direction: column; align-items: flex-start; gap: 5px; }
 .dr-section-more {
   flex: 0 0 auto;
   font-size: 0.8rem;
@@ -1422,7 +1423,7 @@ body.dr-nav-lock { overflow: hidden; }
   .dr-footer-in { grid-template-columns: 1fr; gap: 26px; padding: 38px 20px 24px; }
   .dr-footer-base { flex-direction: column; align-items: flex-start; padding: 20px 20px 34px; }
   .dr-footer-disclaimer { padding: 0 20px 40px; }
-  .dr-tool .app-container { padding-top: 24px; }
+  .dr-tool .app-container { padding-top: 26px; }
   .dr-tool .input-card, .dr-tool .glass-card { padding: 28px 20px; border-radius: var(--dr-r); }
   .dr-tool .report-wrapper { border-radius: var(--dr-r); }
 }
