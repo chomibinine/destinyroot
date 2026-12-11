@@ -2,325 +2,339 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>운명뿌리 | Destiny Root - 데이터 기반 운명 분석 SaaS</title>
-    <meta name="description" content="사주, 궁합, 토정비결, 점성술, 타로, 관상까지 한 번에 분석하는 AI 운명 분석 플랫폼">
-    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>운명뿌리 | Destiny Root - 사주·궁합·토정비결·점성술·타로·관상</title>
+    <meta name="description" content="사주, 궁합, 토정비결, 점성술, 타로, 관상까지 한 곳에서. 동서양 운명학을 데이터와 심리학의 언어로 정리한 무료 운명 분석 포털, 운명뿌리.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <meta property="og:title" content="운명뿌리 | Destiny Root">
-    <meta property="og:description" content="당신의 운명을 데이터로 분석하는 통합 운명 엔진">
+    <meta property="og:description" content="여덟 글자와 별의 좌표로 나를 읽는 시간. 사주·궁합·토정비결·점성술·타로·관상 무료 분석.">
     <meta property="og:type" content="website">
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9954282181306694" crossorigin="anonymous"></script>
-
-    <style>
-        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
-
-        :root {
-            --bg-base: #030509;
-            --gold-primary: #d4af37;
-            --gold-light: #f9e596;
-            --text-main: #fff;
-            --text-muted: #9aa4b2;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.08);
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin:0;
-            font-family: Pretendard, sans-serif;
-            background: var(--bg-base);
-            color: var(--text-main);
-            overflow-x: hidden;
-            position: relative;
-            min-height: 100vh;
-        }
-
-        body::before {
-            content: '';
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            background: rgba(88, 166, 255, 0.15); 
-            filter: blur(100px);
-            top: 10%;
-            left: -100px;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        body::after {
-            content: '';
-            position: absolute;
-            width: 250px;
-            height: 250px;
-            background: rgba(212, 175, 55, 0.08); 
-            filter: blur(80px);
-            bottom: 20%;
-            right: -50px;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .header {
-            text-align:center;
-            padding:80px 20px 40px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .header h1 {
-            font-size:3rem;
-            font-weight:900;
-            letter-spacing:-1.5px;
-            margin: 0;
-            background: linear-gradient(180deg, #fff 0%, #a1a1a1 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .header p {
-            color: var(--text-muted);
-            margin-top:12px;
-            font-size:1.1rem;
-            font-weight: 300;
-            letter-spacing: 0.5px;
-        }
-
-        .grid {
-            max-width:960px;
-            margin:0 auto;
-            padding:20px;
-            display:grid;
-            grid-template-columns:1fr 1fr;
-            gap:20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .card {
-            background: var(--glass-bg); 
-            backdrop-filter: blur(12px); 
-            -webkit-backdrop-filter: blur(12px); 
-            border: 1px solid var(--glass-border); 
-            border-radius:22px;
-            padding:28px 24px;
-            cursor:pointer;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-            position:relative;
-            overflow:hidden;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 50%);
-            pointer-events: none;
-        }
-
-        .card:hover {
-            transform:translateY(-6px) scale(1.01);
-            border-color: rgba(212, 175, 55, 0.4); 
-            background: rgba(255, 255, 255, 0.06);
-            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.15);
-        }
-
-        .card h2 {
-            font-size:1.4rem;
-            margin: 0 0 8px 0;
-            font-weight: 800;
-            color: #fff;
-        }
-
-        .card p {
-            font-size:0.95rem;
-            color: var(--text-muted);
-            line-height:1.6;
-            margin: 0;
-            font-weight: 300;
-        }
-
-        .dot {
-            width:12px;
-            height:12px;
-            border-radius:50%;
-            background: radial-gradient(circle, #fff 10%, var(--gold-primary) 60%);
-            display:inline-block;
-            margin-bottom:15px;
-            box-shadow: 0 0 10px var(--gold-primary);
-        }
-
-        .full {
-            grid-column:span 2;
-            padding: 35px 28px;
-        }
-
-        .tag {
-            display:inline-block;
-            font-size:0.75rem;
-            font-weight: 600;
-            padding:5px 12px;
-            border-radius:20px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--gold-light);
-            margin-top:15px;
-            letter-spacing: 0.5px;
-        }
-        
-        /* 🔍 SEO 아코디언 스타일 */
-        details summary::-webkit-details-marker { display:none; }
-        details summary { list-style: none; outline: none; }
-
-        .footer {
-            text-align:center;
-            margin-top:40px;
-            padding:40px 20px;
-            color: #6c757d;
-            font-size:0.85rem;
-            position: relative;
-            z-index: 1;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-
-        @media(max-width:768px){
-            .header { padding: 60px 20px 30px; }
-            .header h1 { font-size: 2.3rem; }
-            .grid{grid-template-columns:1fr; gap: 15px; padding: 15px;}
-            .full{grid-column:auto; padding: 28px 22px;}
-            .card h2 { font-size: 1.25rem; }
-        }
-    </style>
-    <link rel="canonical" href="https://destinyroot.vercel.app/">
     <meta property="og:site_name" content="운명뿌리 (Destiny Root)">
     <meta property="og:locale" content="ko_KR">
     <meta property="og:url" content="https://destinyroot.vercel.app/">
-    <link rel="stylesheet" href="assets/site.css">
+    <link rel="canonical" href="https://destinyroot.vercel.app/">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9954282181306694" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <script src="assets/js/nav.js" defer></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "운명뿌리 (Destiny Root)",
+      "url": "https://destinyroot.vercel.app/",
+      "inLanguage": "ko",
+      "description": "사주·궁합·토정비결·점성술·타로·관상을 한 곳에서 분석하는 무료 운명 분석 포털."
+    }
+    </script>
 </head>
+<body class="dr-home">
+<a class="dr-skip" href="#dr-main">본문으로 바로가기</a>
 
-<body>
-<nav class="dr-nav" aria-label="주 메뉴"><a class="dr-nav-brand" href="index.html"><span class="dr-nav-brand-mark">🔮</span>운명뿌리</a><div class="dr-nav-links"><a href="index.html" class="dr-nav-on">홈</a><a href="saju/">사주</a><a href="compatibility/">궁합</a><a href="fortune/">토정비결</a><a href="astrology/">점성술</a><a href="tarot/">타로</a><a href="face/">관상</a><a href="column.html" class="dr-nav-key">운명 칼럼</a><a href="about.html">소개</a></div></nav>
+<header class="dr-header">
+  <div class="dr-header-in">
+    <a class="dr-brand" href="index.html" aria-label="운명뿌리 홈">
+      <span class="dr-brand-mark" aria-hidden="true"></span>
+      <span class="dr-brand-txt"><span class="dr-brand-ko">운명뿌리</span><span class="dr-brand-en">Destiny Root</span></span>
+    </a>
+    <nav class="dr-gnb" aria-label="주 메뉴">
+      <div class="dr-gnb-item">
+        <button type="button" class="dr-gnb-btn" aria-expanded="false" aria-controls="dr-sub-tools">운세 도구<i class="dr-caret" aria-hidden="true"></i></button>
+        <div class="dr-sub dr-sub-wide" id="dr-sub-tools">
+          <div class="dr-sub-head">여섯 가지 운명 분석</div>
+          <div class="dr-sub-grid">
+            <a class="dr-sub-link" href="saju/"><span class="dr-sub-han" aria-hidden="true">四</span><span class="dr-sub-body"><b>사주 분석</b><em>생년월일시 여덟 글자와 오행·십신</em></span></a>
+            <a class="dr-sub-link" href="compatibility/"><span class="dr-sub-han" aria-hidden="true">合</span><span class="dr-sub-body"><b>궁합 분석</b><em>두 사람의 일간과 오행 교차</em></span></a>
+            <a class="dr-sub-link" href="fortune/"><span class="dr-sub-han" aria-hidden="true">卦</span><span class="dr-sub-body"><b>토정비결</b><em>한 해 144괘로 보는 신년 운세</em></span></a>
+            <a class="dr-sub-link" href="astrology/"><span class="dr-sub-han" aria-hidden="true">星</span><span class="dr-sub-body"><b>점성술 천궁도</b><em>행성·하우스·어스펙트 해석</em></span></a>
+            <a class="dr-sub-link" href="tarot/"><span class="dr-sub-han" aria-hidden="true">塔</span><span class="dr-sub-body"><b>타로 리딩</b><em>78장 카드의 상징과 공시성</em></span></a>
+            <a class="dr-sub-link" href="face/"><span class="dr-sub-han" aria-hidden="true">相</span><span class="dr-sub-body"><b>AI 관상</b><em>삼정·오관 비율 스캔</em></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dr-gnb-item">
+        <button type="button" class="dr-gnb-btn" aria-expanded="false" aria-controls="dr-sub-column">운명 칼럼<i class="dr-caret" aria-hidden="true"></i></button>
+        <div class="dr-sub dr-sub-wide" id="dr-sub-column">
+          <div class="dr-sub-head">주제별 해설 15편</div>
+          <div class="dr-sub-grid">
+            <a class="dr-sub-link" href="column.html#saju"><span class="dr-sub-han" aria-hidden="true">柱</span><span class="dr-sub-body"><b>사주명리</b></span></a>
+            <a class="dr-sub-link" href="column.html#compat"><span class="dr-sub-han" aria-hidden="true">合</span><span class="dr-sub-body"><b>궁합</b></span></a>
+            <a class="dr-sub-link" href="column.html#tojeong"><span class="dr-sub-han" aria-hidden="true">卦</span><span class="dr-sub-body"><b>토정비결</b></span></a>
+            <a class="dr-sub-link" href="column.html#astro"><span class="dr-sub-han" aria-hidden="true">星</span><span class="dr-sub-body"><b>점성술</b></span></a>
+            <a class="dr-sub-link" href="column.html#tarot"><span class="dr-sub-han" aria-hidden="true">塔</span><span class="dr-sub-body"><b>타로</b></span></a>
+            <a class="dr-sub-link" href="column.html#face"><span class="dr-sub-han" aria-hidden="true">相</span><span class="dr-sub-body"><b>관상</b></span></a>
+            <a class="dr-sub-link" href="column.html#life"><span class="dr-sub-han" aria-hidden="true">生</span><span class="dr-sub-body"><b>생활 명리</b></span></a>
+            <a class="dr-sub-link" href="column.html"><span class="dr-sub-han" aria-hidden="true">全</span><span class="dr-sub-body"><b>칼럼 전체 보기</b><em>15편의 운명학 해설</em></span></a>
+          </div>
+        </div>
+      </div>
+      <a class="dr-gnb-link" href="about.html">운명뿌리</a>
+    </nav>
+    <div class="dr-header-act">
+      <a class="dr-btn dr-btn-gold dr-btn-sm" href="saju/">무료 사주 보기</a>
+      <button type="button" class="dr-burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="dr-drawer" aria-haspopup="true"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
 
-
-<div class="header">
-    <h1>운명뿌리</h1>
-    <p>Destiny Root · 데이터 기반 운명 분석 SaaS</p>
+<div class="dr-drawer" id="dr-drawer" aria-hidden="true">
+  <div class="dr-drawer-panel" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+    <div class="dr-drawer-head">
+      <a class="dr-brand" href="index.html">
+        <span class="dr-brand-mark" aria-hidden="true"></span>
+        <span class="dr-brand-txt"><span class="dr-brand-ko">운명뿌리</span></span>
+      </a>
+      <button type="button" class="dr-drawer-close" aria-label="메뉴 닫기">✕</button>
+    </div>
+    <div class="dr-drawer-body">
+      <details class="dr-m-acc">
+        <summary>운세 도구</summary>
+        <div class="dr-m-list">
+          <a class="dr-m-link" href="saju/"><span class="dr-sub-han" aria-hidden="true">四</span>사주 분석</a>
+          <a class="dr-m-link" href="compatibility/"><span class="dr-sub-han" aria-hidden="true">合</span>궁합 분석</a>
+          <a class="dr-m-link" href="fortune/"><span class="dr-sub-han" aria-hidden="true">卦</span>토정비결</a>
+          <a class="dr-m-link" href="astrology/"><span class="dr-sub-han" aria-hidden="true">星</span>점성술 천궁도</a>
+          <a class="dr-m-link" href="tarot/"><span class="dr-sub-han" aria-hidden="true">塔</span>타로 리딩</a>
+          <a class="dr-m-link" href="face/"><span class="dr-sub-han" aria-hidden="true">相</span>AI 관상</a>
+        </div>
+      </details>
+      <details class="dr-m-acc">
+        <summary>운명 칼럼</summary>
+        <div class="dr-m-list">
+          <a class="dr-m-link" href="column.html#saju"><span class="dr-sub-han" aria-hidden="true">柱</span>사주명리</a>
+          <a class="dr-m-link" href="column.html#compat"><span class="dr-sub-han" aria-hidden="true">合</span>궁합</a>
+          <a class="dr-m-link" href="column.html#tojeong"><span class="dr-sub-han" aria-hidden="true">卦</span>토정비결</a>
+          <a class="dr-m-link" href="column.html#astro"><span class="dr-sub-han" aria-hidden="true">星</span>점성술</a>
+          <a class="dr-m-link" href="column.html#tarot"><span class="dr-sub-han" aria-hidden="true">塔</span>타로</a>
+          <a class="dr-m-link" href="column.html#face"><span class="dr-sub-han" aria-hidden="true">相</span>관상</a>
+          <a class="dr-m-link" href="column.html#life"><span class="dr-sub-han" aria-hidden="true">生</span>생활 명리</a>
+          <a class="dr-m-link" href="column.html"><span class="dr-sub-han" aria-hidden="true">全</span>칼럼 전체 보기</a>
+        </div>
+      </details>
+      <a class="dr-m-plain" href="about.html">운명뿌리 소개</a>
+      <a class="dr-m-plain" href="contact.html">문의하기</a>
+    </div>
+    <div class="dr-drawer-foot">
+      <a class="dr-btn dr-btn-gold" href="saju/">내 사주 무료로 보기</a>
+      <p class="dr-drawer-note">운명뿌리는 동양 명리와 서양 점성술을 데이터로 다시 정리한 무료 운명 분석 서비스입니다.</p>
+    </div>
+  </div>
 </div>
 
-<div class="grid">
+<main id="dr-main">
 
-    <div class="card full" onclick="go('./saju/')">
-        <span class="dot"></span>
-        <h2>사주 분석</h2>
-        <p>생년월일 기반 4기둥 구조 분석<br>가장 정밀한 개인 운명 엔진</p>
-        <div class="tag">Core Engine</div>
+  <section class="dr-hero">
+    <div class="dr-hero-in">
+      <span class="dr-eyebrow">동서양 운명학 · 데이터로 읽는 나</span>
+      <h1>여덟 글자와 별의 좌표로<br><span class="dr-h1-gold">나를 읽는 시간</span></h1>
+      <p class="dr-hero-sub">
+        사주와 궁합, 토정비결부터 타로·점성술·관상까지. 수천 년의 해석 체계를 데이터와 심리학의 언어로 정리해,
+        오늘의 선택에 쓸 수 있는 문장으로 건넵니다.
+      </p>
+      <div class="dr-hero-actions">
+        <a class="dr-btn dr-btn-gold" href="saju/">내 사주 무료로 보기</a>
+        <a class="dr-btn dr-btn-line" href="column.html">운명 칼럼 읽기</a>
+      </div>
+      <div class="dr-hero-stats">
+        <div class="dr-hero-stat"><b>6</b><span>운세 도구</span></div>
+        <div class="dr-hero-stat"><b>15</b><span>운명학 칼럼</span></div>
+        <div class="dr-hero-stat"><b>0원</b><span>전부 무료</span></div>
+      </div>
     </div>
+  </section>
 
-    <div class="card" onclick="go('./compatibility/')">
-        <span class="dot"></span>
-        <h2>궁합 분석</h2>
-        <p>두 사람의 관계 에너지 분석</p>
-        <div class="tag">Relationship</div>
-    </div>
-
-    <div class="card" onclick="go('./fortune/')">
-        <span class="dot"></span>
-        <h2>토정비결</h2>
-        <p><span id="fortune-year"></span> 올해 운세 흐름 예측</p>
-        <div class="tag">Yearly Forecast</div>
-    </div>
-
-    <div class="card" onclick="go('./astrology/')">
-        <span class="dot"></span>
-        <h2>점성술</h2>
-        <p>서양 별자리 기반 운명 해석</p>
-        <div class="tag">Astro System</div>
-    </div>
-
-    <div class="card" onclick="go('./tarot/')">
-        <span class="dot"></span>
-        <h2>타로 리딩</h2>
-        <p>즉각적인 감정 기반 운명 카드 해석</p>
-        <div class="tag">Instant Insight</div>
-    </div>
-
-    <div class="card full" onclick="go('./face/')">
-        <span class="dot"></span>
-        <h2>AI 관상 스캐너</h2>
-        <p>얼굴에 담긴 타고난 운명과 길흉화복 정밀 스캔<br>카메라를 통한 다이렉트 분석 시스템</p>
-        <div class="tag">Face Reading</div>
-    </div>
-
-    <div class="card full" onclick="go('./column.html')">
-        <span class="dot" style="background: radial-gradient(circle, #fff 10%, #a29bfe 60%); box-shadow: 0 0 10px #a29bfe;"></span>
-        <h2 style="color: #c7c2ff;">운명 칼럼 (Magazine)</h2>
-        <p>동서양 운명학과 심리학의 만남<br>운명을 통제하는 깊이 있는 지혜와 원리 탐구</p>
-        <div class="tag" style="color: #a29bfe; border-color: rgba(162,155,254,0.2);">Knowledge Base</div>
-    </div>
-
-    <div class="card full" style="cursor: default; opacity: 0.8;">
-        <details>
-            <summary style="color: var(--gold-light); font-weight: 800; font-size: 1rem; cursor: pointer;">📚 운명뿌리: 동서양 운명학의 융합 (상세 보기)</summary>
-            <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 15px; line-height: 1.8; text-align: justify; font-weight: 300;">
-                <p>인간은 예로부터 불확실한 미래를 대비하고 스스로의 본질을 깨닫기 위해 동서양을 막론하고 다양한 명리학과 심리 분석 기법을 발전시켜 왔습니다. <strong>'운명뿌리'</strong>는 수천 년간 이어져 온 동양의 사주명리학(四柱命理學)과 관상학(Physiognomy), 그리고 서양의 정통 타로(Tarot) 리딩 및 스위스 천문력(Ephemeris) 기반의 정밀 점성술(Astrology)을 현대적 데이터 알고리즘으로 통합한 종합 운명 분석 플랫폼입니다.</p>
-                <p>본 서비스는 단순히 맹목적인 길흉화복을 점치는 것을 넘어, 분석심리학과 공시성(Synchronicity) 원리를 접목하여 설계되었습니다. 이를 통해 방문자는 억압된 내면의 무의식을 객관적으로 들여다보고, 타고난 우주적 파동과 기질적 장단점을 파악하여 삶의 방향성을 능동적으로 설계할 수 있습니다.</p>
-            </div>
-        </details>
-    </div>
-
-</div>
-
-<section class="dr-wrap" style="max-width:960px;padding:10px 20px 0;">
-    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:12px;margin:10px 0 18px;">
-        <h2 style="font-size:1.2rem;font-weight:800;color:#fff;margin:0;letter-spacing:-0.4px;">운명 칼럼 최신 글</h2>
-        <a href="column.html" style="font-size:0.85rem;color:#d4af37;text-decoration:none;font-weight:700;">전체 보기 →</a>
-    </div>
-    <div class="dr-grid dr-grid-3">
-        <a class="dr-card" href="articles/saju-basics.html"><span class="dr-card-cat">사주명리</span><h3>사주명리학의 기초: 천간·지지·음양오행</h3><p>여덟 글자가 만들어지는 원리와 해석의 순서를 처음부터.</p></a>
-        <a class="dr-card" href="articles/compatibility-principle.html"><span class="dr-card-cat">궁합</span><h3>궁합의 원리: 일간의 조화와 오행의 보완</h3><p>점수가 아니라 구조로 보는 두 사람의 관계.</p></a>
-        <a class="dr-card" href="articles/tarot-synchronicity.html"><span class="dr-card-cat">타로</span><h3>타로와 칼 융의 공시성 심리학</h3><p>78장의 그림이 왜 의미를 갖는지에 대한 답.</p></a>
-    </div>
-</section>
-
-<div class="footer">
-    <div style="margin-bottom: 25px;">
-        <a href="https://hits.sh/chomibinine.github.io/destinyroot/" target="_blank" rel="noopener noreferrer">
-            <img alt="오늘/누적 방문자 수" src="https://hits.sh/chomibinine.github.io/destinyroot.svg?view=today-total&label=%EC%98%A4%EB%8A%98%2F%EB%88%84%EC%A0%81%20%EB%B0%A9%EB%AC%B8%EC%9E%90&color=d4af37&labelColor=030509" />
+  <section class="dr-section" id="saju" aria-labelledby="sec-saju">
+    <div class="dr-section-in">
+      <div class="dr-section-head">
+        <div>
+          <span class="dr-eyebrow">동양 명리</span>
+          <h2 id="sec-saju">사주·명리</h2>
+          <p>천간과 지지, 계절의 기운으로 타고난 재료를 읽습니다.</p>
+        </div>
+        <a class="dr-section-more" href="column.html#saju">사주명리 칼럼 →</a>
+      </div>
+      <div class="dr-tools">
+        <a class="dr-tool-card" href="saju/">
+          <div class="dr-tool-top"><span class="dr-tool-han" aria-hidden="true">四</span><span class="dr-tool-cat">Core Engine</span></div>
+          <h3>사주 분석</h3>
+          <p>생년월일시로 여덟 글자를 세우고 일간·월령·오행·대운을 순서대로 해석합니다.</p>
+          <span class="dr-tool-go">분석 시작</span>
         </a>
+        <a class="dr-tool-card" href="compatibility/">
+          <div class="dr-tool-top"><span class="dr-tool-han" aria-hidden="true">合</span><span class="dr-tool-cat">Relationship</span></div>
+          <h3>궁합 분석</h3>
+          <p>두 사람의 일간 관계와 오행 보완, 지지의 합충을 교차해 관계의 구조를 봅니다.</p>
+          <span class="dr-tool-go">궁합 보기</span>
+        </a>
+        <a class="dr-tool-card" href="fortune/">
+          <div class="dr-tool-top"><span class="dr-tool-han" aria-hidden="true">卦</span><span class="dr-tool-cat">Yearly</span></div>
+          <h3>토정비결</h3>
+          <p>144괘로 한 해의 흐름을 세우고 열두 달의 길흉을 월별로 풀어 드립니다.</p>
+          <span class="dr-tool-go">신년 운세</span>
+        </a>
+      </div>
     </div>
+  </section>
 
-    <div style="margin-bottom: 15px;">
-        <a href="about.html" style="color: #888; text-decoration: none; margin: 0 12px; font-weight: 600;">서비스 소개</a> |
-        <a href="column.html" style="color: #888; text-decoration: none; margin: 0 12px; font-weight: 600;">운명 칼럼</a> |
-        <a href="contact.html" style="color: #888; text-decoration: none; margin: 0 12px; font-weight: 600;">문의하기</a> |
-        <a href="privacy.html" style="color: #888; text-decoration: none; margin: 0 12px; font-weight: 600;">개인정보처리방침</a> |
-        <a href="terms.html" style="color: #888; text-decoration: none; margin: 0 12px; font-weight: 600;">이용약관</a>
+  <section class="dr-section" id="western" aria-labelledby="sec-western">
+    <div class="dr-section-in">
+      <div class="dr-section-head">
+        <div>
+          <span class="dr-eyebrow">서양 상징</span>
+          <h2 id="sec-western">타로·점성술</h2>
+          <p>행성의 각도와 카드의 원형으로 지금의 감정과 흐름을 비춥니다.</p>
+        </div>
+        <a class="dr-section-more" href="column.html#astro">점성술 칼럼 →</a>
+      </div>
+      <div class="dr-tools dr-tools-2">
+        <a class="dr-tool-card" href="astrology/">
+          <div class="dr-tool-top"><span class="dr-tool-han" aria-hidden="true">星</span><span class="dr-tool-cat">Astro System</span></div>
+          <h3>점성술 천궁도</h3>
+          <p>태어난 시각과 장소의 하늘을 그대로 옮긴 천궁도로 태양궁·달궁·상승궁과 하우스, 어스펙트를 읽습니다.</p>
+          <span class="dr-tool-go">천궁도 보기</span>
+        </a>
+        <a class="dr-tool-card" href="tarot/">
+          <div class="dr-tool-top"><span class="dr-tool-han" aria-hidden="true">塔</span><span class="dr-tool-cat">Instant</span></div>
+          <h3>타로 리딩</h3>
+          <p>78장 메이저·마이너 아르카나 가운데 세 장을 뽑아 과거·현재·미래의 이야기를 풀어 냅니다.</p>
+          <span class="dr-tool-go">카드 뽑기</span>
+        </a>
+      </div>
     </div>
+  </section>
 
-    © <span id="footer-year"></span> 운명뿌리 (Destiny Root) · All systems powered by data-driven fate engine
-</div>
+  <section class="dr-section" id="face" aria-labelledby="sec-face">
+    <div class="dr-section-in">
+      <div class="dr-section-head">
+        <div>
+          <span class="dr-eyebrow">관상</span>
+          <h2 id="sec-face">얼굴에 새겨진 인상</h2>
+          <p>삼정과 오관의 비율을 스캔해 표정 습관과 인상의 결을 정리합니다.</p>
+        </div>
+        <a class="dr-section-more" href="column.html#face">관상 칼럼 →</a>
+      </div>
+      <div class="dr-tools dr-tools-1">
+        <a class="dr-tool-card is-wide" href="face/">
+          <div class="dr-tool-body">
+            <div class="dr-tool-top"><span class="dr-tool-han" aria-hidden="true">相</span><span class="dr-tool-cat">Face Reading</span></div>
+            <h3>AI 관상 스캐너</h3>
+            <p>이목구비의 비율을 기기 안에서만 분석합니다. 사진은 서버로 전송되지 않으며, 결과는 삼정·오관의 전통 해석과 표정 심리로 풀어 드립니다.</p>
+            <span class="dr-tool-go">사진으로 보기</span>
+          </div>
+          <span class="dr-tool-glyph" aria-hidden="true">相</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-<script>
-function go(path){
-    window.location.href = path;
-}
+  <section class="dr-section" id="column" aria-labelledby="sec-column">
+    <div class="dr-section-in">
+      <div class="dr-section-head">
+        <div>
+          <span class="dr-eyebrow">운명 칼럼</span>
+          <h2 id="sec-column">원리부터 읽는 운명학</h2>
+          <p>사주·궁합·토정비결·점성술·타로·관상을 스스로 읽을 수 있도록 정리한 15편의 해설.</p>
+        </div>
+        <a class="dr-section-more" href="column.html">전체 15편 →</a>
+      </div>
+      <div class="dr-grid dr-grid-3">
+        <a class="dr-card" href="articles/saju-basics.html">
+          <span class="dr-card-cat">사주명리</span>
+          <h3>사주명리학의 기초: 천간·지지·음양오행을 읽는 법</h3>
+          <p>여덟 글자가 만들어지는 원리와 해석의 순서를 처음부터.</p>
+          <span class="dr-card-meta">약 8분 · 입문</span>
+        </a>
+        <a class="dr-card" href="articles/compatibility-principle.html">
+          <span class="dr-card-cat">궁합</span>
+          <h3>궁합의 원리: 일간의 조화와 오행의 보완</h3>
+          <p>점수가 아니라 구조로 보는 두 사람의 관계.</p>
+          <span class="dr-card-meta">약 8분 · 관계</span>
+        </a>
+        <a class="dr-card" href="articles/tarot-synchronicity.html">
+          <span class="dr-card-cat">타로</span>
+          <h3>타로와 칼 융의 공시성 심리학</h3>
+          <p>78장의 그림이 왜 의미를 갖는지에 대한 답.</p>
+          <span class="dr-card-meta">약 8분 · 상징</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-document.addEventListener('DOMContentLoaded', function() {
-    const currentYear = new Date().getFullYear();
-    const fortuneYear = document.getElementById('fortune-year');
-    const footerYear = document.getElementById('footer-year');
-    
-    if(fortuneYear) fortuneYear.innerText = currentYear;
-    if(footerYear) footerYear.innerText = currentYear;
-});
-</script>
+  <section class="dr-section dr-about" aria-labelledby="sec-about">
+    <div class="dr-section-in">
+      <div class="dr-about-panel">
+        <span class="dr-eyebrow">운명뿌리</span>
+        <h2 id="sec-about">동서양 운명학을 하나의 언어로</h2>
+        <p>
+          인간은 예로부터 불확실한 미래를 대비하고 스스로의 본질을 깨닫기 위해 동서양을 막론하고 다양한 명리학과 심리 분석 기법을 발전시켜 왔습니다.
+          <strong>운명뿌리</strong>는 수천 년간 이어져 온 동양의 사주명리학(四柱命理學)과 관상학(Physiognomy), 그리고 서양의 정통 타로(Tarot) 리딩 및
+          스위스 천문력(Ephemeris) 기반의 정밀 점성술(Astrology)을 현대적 데이터 알고리즘으로 통합한 종합 운명 분석 플랫폼입니다.
+        </p>
+        <p>
+          단순히 맹목적인 길흉화복을 점치는 것을 넘어, 분석심리학과 공시성(Synchronicity) 원리를 접목해 설계했습니다.
+          억압된 내면의 무의식을 객관적으로 들여다보고, 타고난 기질의 장단점을 파악해 삶의 방향을 능동적으로 설계할 수 있도록 돕습니다.
+        </p>
+        <a class="dr-btn dr-btn-line" href="about.html">운명뿌리 소개 보기</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dr-footer">
+  <div class="dr-footer-in">
+    <div class="dr-footer-brand">
+      <a class="dr-brand" href="index.html">
+        <span class="dr-brand-mark" aria-hidden="true"></span>
+        <span class="dr-brand-txt"><span class="dr-brand-ko">운명뿌리</span><span class="dr-brand-en">Destiny Root</span></span>
+      </a>
+      <p class="dr-footer-tag">동양의 사주명리와 서양의 점성술·타로를 데이터와 심리학의 언어로 다시 정리한 무료 운명 분석 포털.</p>
+      <a class="dr-footer-mail" href="mailto:chomibinine@gmail.com">chomibinine@gmail.com</a>
+    </div>
+    <div class="dr-footer-col">
+      <h2>운세 도구</h2>
+      <ul>
+        <li><a href="saju/">사주 분석</a></li>
+        <li><a href="compatibility/">궁합 분석</a></li>
+        <li><a href="fortune/">토정비결</a></li>
+        <li><a href="astrology/">점성술 천궁도</a></li>
+        <li><a href="tarot/">타로 리딩</a></li>
+        <li><a href="face/">AI 관상</a></li>
+      </ul>
+    </div>
+    <div class="dr-footer-col">
+      <h2>운명 칼럼</h2>
+      <ul>
+        <li><a href="column.html">칼럼 전체 보기</a></li>
+        <li><a href="articles/saju-basics.html">사주명리학의 기초</a></li>
+        <li><a href="articles/compatibility-principle.html">궁합의 원리</a></li>
+        <li><a href="articles/tarot-synchronicity.html">타로와 공시성</a></li>
+      </ul>
+    </div>
+    <div class="dr-footer-col">
+      <h2>운명뿌리</h2>
+      <ul>
+        <li><a href="about.html">서비스 소개</a></li>
+        <li><a href="contact.html">문의하기</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="terms.html">이용약관</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="dr-footer-base">
+    <p>© <span data-dr-year>2026</span> 운명뿌리 (Destiny Root). All rights reserved.</p>
+    <a class="dr-footer-hits" href="https://hits.sh/destinyroot.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="방문자 수">
+      <img alt="오늘/누적 방문자 수" src="https://hits.sh/destinyroot.vercel.app.svg?view=today-total&amp;label=%EB%B0%A9%EB%AC%B8&amp;color=c9a86a&amp;labelColor=05070c" loading="lazy" />
+    </a>
+  </div>
+  <p class="dr-footer-disclaimer">본 사이트의 모든 분석 결과와 칼럼은 전통 명리·점성술·타로 상징 체계를 현대적으로 해석한 오락 및 자기 성찰용 참고 자료입니다. 의료·법률·투자 등 전문적 판단을 대신하지 않으며, 중요한 결정은 반드시 해당 분야 전문가와 상담하시기 바랍니다.</p>
+</footer>
 
 </body>
 </html>
