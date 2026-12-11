@@ -482,6 +482,9 @@ body.dr-nav-lock { overflow: hidden; }
 .dr-btn-line:hover { border-color: rgba(201, 168, 106, 0.55); color: var(--dr-gold-soft); background: rgba(201, 168, 106, 0.07); }
 
 /* ---------- 6. 페이지 셸 ---------- */
+/* 장식용 글로우가 뷰포트 오른쪽 밖으로 나가 가로 스크롤 폭을 만들지 않도록 고정 */
+body::after { right: 0 !important; }
+
 .dr-wrap {
   position: relative;
   z-index: 1;
