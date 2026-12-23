@@ -171,3 +171,99 @@
     el.textContent = String(new Date().getFullYear());
   });
 })();
+
+/* ---------- v3: 테마 전환 · 읽기 진행 막대 · 칼럼 탐색 ---------- */
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement, body = doc.body;
+  var isTool = body.classList.contains('dr-tool');
+
+  /* 테마 전환 (도구 화면 제외) */
+  var act = doc.querySelector('.dr-header-act');
+  if (act && !isTool) {
+    var btn = doc.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dr-theme-btn';
+    btn.innerHTML =
+      '<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>' +
+      '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    var sync = function () {
+      var light = root.getAttribute('data-theme') === 'light';
+      btn.setAttribute('aria-label', light ? '어두운 화면으로 보기' : '밝은 화면으로 보기');
+      btn.setAttribute('aria-pressed', String(light));
+      var meta = doc.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', light ? '#f6f2e9' : '#05070c');
+    };
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('dr-theme', next); } catch (e) {}
+      sync();
+    });
+    sync();
+    var burger = act.querySelector('.dr-burger');
+    act.insertBefore(btn, burger || null);
+  }
+
+  /* 읽기 진행 막대 (칼럼 본문) */
+  var article = doc.querySelector('.dr-article');
+  if (article) {
+    var bar = doc.createElement('div');
+    bar.className = 'dr-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    body.appendChild(bar);
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var r = article.getBoundingClientRect();
+      var total = r.height - window.innerHeight * 0.6;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+  /* 칼럼 목록: 분류 칩 + 검색 */
+  var explore = doc.querySelector('.dr-explore');
+  if (explore) {
+    var chips = explore.querySelectorAll('.dr-chip');
+    var input = explore.querySelector('input');
+    var groups = doc.querySelectorAll('.dr-colgroup');
+    var empty = doc.querySelector('.dr-empty');
+    var current = 'all';
+    var apply = function () {
+      var q = (input && input.value || '').trim().toLowerCase();
+      var shown = 0;
+      groups.forEach(function (g) {
+        var cat = g.getAttribute('data-group');
+        var inCat = current === 'all' || current === cat;
+        var n = 0;
+        g.querySelectorAll('.dr-card').forEach(function (c) {
+          var ok = inCat && (!q || c.textContent.toLowerCase().indexOf(q) !== -1);
+          c.hidden = !ok;
+          if (ok) n++;
+        });
+        g.hidden = n === 0;
+        shown += n;
+      });
+      if (empty) empty.classList.toggle('is-on', shown === 0);
+    };
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        current = chip.getAttribute('data-filter');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        apply();
+        if (history.replaceState) history.replaceState(null, '', current === 'all' ? location.pathname : '#' + current);
+      });
+    });
+    if (input) input.addEventListener('input', apply);
+    var h = (location.hash || '').slice(1);
+    if (h) {
+      var target = explore.querySelector('.dr-chip[data-filter="' + h + '"]');
+      if (target) target.click();
+    }
+  }
+})();
