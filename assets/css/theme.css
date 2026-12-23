@@ -1748,3 +1748,36 @@ html[data-theme='light'] body:not(.dr-tool) .dr-chip[aria-pressed='true'] { colo
 .dr-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .dr-article-note { font-size: 0.82rem !important; color: var(--dr-dim) !important; line-height: 1.75 !important; margin: 18px 0 0 !important; }
 .dr-colgroup .dr-section-head { scroll-margin-top: calc(var(--dr-header-h) + 130px); }
+
+/* v3 보정: 검색칸 · 글 하단 버튼 */
+.dr-search { display: block; }
+.dr-cta .dr-btn, .dr-article .dr-cta .dr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e5cd9a, #c9a86a 52%, #ab8a4c);
+  color: #14100a !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: 0 10px 26px rgba(201, 168, 106, 0.18);
+}
+.dr-cta .dr-btn-ghost, .dr-article .dr-cta .dr-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--dr-line-strong);
+  color: var(--dr-text) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.dr-cta .dr-btn-ghost:hover { border-color: rgba(201, 168, 106, 0.55); }
+@media (max-width: 640px) {
+  .dr-cta .dr-btn, .dr-cta .dr-btn-ghost { width: 100%; }
+  .dr-cta .dr-btn-ghost { margin-left: 0 !important; margin-top: 10px; }
+}
+/* body의 overflow-x: hidden이 스크롤 컨테이너를 만들어 고정 헤더(sticky)가 풀리던 문제 */
+@supports (overflow: clip) { body { overflow-x: clip; } }
