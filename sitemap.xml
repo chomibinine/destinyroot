@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://destinyroot.vercel.app/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://destinyroot.vercel.app/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://destinyroot.vercel.app/saju/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://destinyroot.vercel.app/compatibility/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://destinyroot.vercel.app/fortune/</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://destinyroot.vercel.app/astrology/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://destinyroot.vercel.app/tarot/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://destinyroot.vercel.app/face/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://destinyroot.vercel.app/column.html</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://destinyroot.vercel.app/column.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://destinyroot.vercel.app/about.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://destinyroot.vercel.app/contact.html</loc><lastmod>2026-12-11</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://destinyroot.vercel.app/privacy.html</loc><lastmod>2026-12-11</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -35,4 +35,11 @@
   <url><loc>https://destinyroot.vercel.app/articles/seasonal-customs.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://destinyroot.vercel.app/articles/taegil-sonless-day.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://destinyroot.vercel.app/articles/barnum-effect.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://destinyroot.vercel.app/articles/sixty-ganji-colors.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://destinyroot.vercel.app/articles/new-year-fortune-psychology.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://destinyroot.vercel.app/articles/iching-vs-tojeong.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://destinyroot.vercel.app/articles/synastry.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://destinyroot.vercel.app/articles/major-arcana-journey.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://destinyroot.vercel.app/articles/retrograde-moon-sign.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://destinyroot.vercel.app/articles/palmistry.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
